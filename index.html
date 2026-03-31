@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Face Background Blur</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Face Background Blur</h1>
+      <p>Keep your face sharp while the background is blurred in real time.</p>
+    </header>
+
+    <main>
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="outputCanvas"></canvas>
+        <div id="loading" class="overlay hidden">Loading model...</div>
+        <div id="errorMsg" class="overlay error hidden"></div>
+      </div>
+
+      <div class="controls">
+        <button id="startStopBtn" class="primary">Start Camera</button>
+        <label class="range-control" for="blurRange">
+          Blur intensity: <span id="blurValue">9</span>px
+          <input id="blurRange" type="range" min="0" max="25" step="1" value="9" />
+        </label>
+      </div>
+    </main>
+
+    <footer>
+      <small>Works best in Chrome/Edge/Firefox. Allow camera access and ensure HTTPS for production.</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4/face_detection.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
